@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uday Annapureddy | Java Backend Developer</title>
+<meta name="description" content="Uday Annapureddy – Java Backend Developer with 2+ years building REST APIs, messaging services and payment systems with Spring Boot.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #121821;
+    --card: #161d27;
+    --border: #243040;
+    --text: #e6edf3;
+    --muted: #93a1b1;
+    --accent: #f5a524;
+    --accent-soft: rgba(245, 165, 36, 0.12);
+    --radius: 14px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: .5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: .95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+  /* Hero */
+  .hero { padding: 110px 0 90px; }
+  .hero .tag {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 14px; }
+  .hero h2 { font-size: clamp(1.2rem, 3vw, 1.7rem); color: var(--muted); font-weight: 500; margin-bottom: 22px; }
+  .hero h2 b { color: var(--accent); font-weight: 600; }
+  .hero p { max-width: 640px; color: var(--muted); font-size: 1.05rem; margin-bottom: 34px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--border); transition: transform .15s, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+  .btn.primary:hover { background: #ffb84a; }
+  .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 56px; }
+  .stat b { display: block; font-size: 1.9rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-title { font-size: 1.9rem; margin-bottom: 8px; }
+  .sec-title span { color: var(--accent); }
+  .sec-sub { color: var(--muted); margin-bottom: 40px; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .skill-card h3 { font-size: 1rem; margin-bottom: 14px; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: .82rem; padding: 5px 11px; border-radius: 999px;
+    background: #1d2633; border: 1px solid var(--border); color: var(--text);
+  }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .job { position: relative; margin-bottom: 44px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before {
+    content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-bottom: 4px; }
+  .job-head h3 { font-size: 1.2rem; }
+  .date { color: var(--accent); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+  .company { color: var(--muted); margin-bottom: 14px; font-size: .95rem; }
+  .sub { font-weight: 600; margin: 14px 0 6px; font-size: .98rem; }
+  ul.points { list-style: none; }
+  ul.points li { position: relative; padding-left: 20px; margin-bottom: 7px; color: #c9d4df; font-size: .96rem; }
+  ul.points li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .project {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
+  }
+  .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .project .icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .project h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .project p { color: var(--muted); font-size: .94rem; margin-bottom: 16px; flex: 1; }
+  .project .chips { margin-top: auto; }
+
+  /* Education + certs */
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .info-card h3 { color: var(--accent); font-size: 1rem; margin-bottom: 14px; }
+  .info-card .item { margin-bottom: 12px; }
+  .info-card .item:last-child { margin-bottom: 0; }
+  .info-card .item b { display: block; }
+  .info-card .item span { color: var(--muted); font-size: .9rem; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 30px; }
+  .contact .btns { justify-content: center; }
+
+  footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .menu-btn { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 14px 24px; }
+    .hero { padding: 70px 0 60px; }
+    section { padding: 60px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Uday<span>.</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">● Open to backend opportunities</span>
+    <h1>Hi, I'm Uday Annapureddy</h1>
+    <h2><b>Java Backend Developer</b> · Spring Boot · Payments &amp; Payroll Systems</h2>
+    <p>I build reliable backend systems for real-world business applications — REST APIs, asynchronous messaging services, batch processing and relational database integration — with a focus on scalable, production-grade code.</p>
+    <div class="btns">
+      <a href="#projects" class="btn primary">View my work →</a>
+      <a href="Uday_Annapureddy_Resume.pdf" class="btn" download>Download résumé</a>
+      <a href="https://github.com/uday7722" class="btn" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2+</b><span>Years experience</span></div>
+      <div class="stat"><b>3</b><span>Production systems</span></div>
+      <div class="stat"><b>2</b><span>Companies</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="about">
+  <div class="wrap reveal">
+    <h2 class="sec-title">About <span>me</span></h2>
+    <p class="sec-sub">Backend engineer with a fintech focus</p>
+    <p style="max-width:760px;color:#c9d4df;margin-bottom:16px">
+      I'm a Java Backend Developer with 2+ years of experience building backend systems for banking and HR domains.
+      I've worked on payment processing for UAE banking systems (UAEFTS, NPSS, Wage Protection System) and built a production
+      payroll platform end to end — from requirement discussions through development, testing and production support.
+    </p>
+    <p style="max-width:760px;color:#c9d4df">
+      I enjoy designing clean APIs, making asynchronous flows reliable with retries and status tracking, and building
+      secure approval workflows. I'm looking to keep growing as a backend engineer while contributing to scalable production systems.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <h2 class="sec-title">Technical <span>skills</span></h2>
+    <p class="sec-sub">Tools and technologies I work with every day</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="chips">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span>
+          <span class="chip">Spring Security</span><span class="chip">Hibernate</span><span class="chip">REST APIs</span>
+          <span class="chip">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Messaging &amp; API Tools</h3>
+        <div class="chips">
+          <span class="chip">RabbitMQ</span><span class="chip">RestTemplate</span><span class="chip">Postman</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <div class="chips"><span class="chip">MySQL</span><span class="chip">MS SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>DevOps &amp; Build</h3>
+        <div class="chips">
+          <span class="chip">Docker</span><span class="chip">Podman</span><span class="chip">Git</span><span class="chip">Maven</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Testing &amp; Reporting</h3>
+        <div class="chips">
+          <span class="chip">JUnit</span><span class="chip">Jasper Reports</span><span class="chip">JRXML</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Dev Tools</h3>
+        <div class="chips">
+          <span class="chip">IntelliJ IDEA</span><span class="chip">Eclipse</span><span class="chip">DBeaver</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap reveal">
+    <h2 class="sec-title">Work <span>experience</span></h2>
+    <p class="sec-sub">Where I've built production backend systems</p>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Software Engineer (Java Developer)</h3>
+          <span class="date">Feb 2026 – Present</span>
+        </div>
+        <div class="company">M2H Infotech LLP · Calicut, India</div>
+
+        <div class="sub">Fund Transfer System (FTS) — VAM Inward Payment Posting</div>
+        <ul class="points">
+          <li>Implemented Virtual Account Management (VAM) validation for inward payments, enabling accurate beneficiary validation and pool account crediting for UAEFTS transactions.</li>
+          <li>Integrated the DIGI-TB REST API for asynchronous payment posting, with transaction status tracking and retry handling to improve reliability.</li>
+        </ul>
+
+        <div class="sub">Fund Transfer System (FTS) — NPSS Bulk Payment Initiation</div>
+        <ul class="points">
+          <li>Developed bulk NPSS payment initiation to process multiple payment transactions within a single request.</li>
+          <li>Implemented middleware request/response handling, unique transaction reference generation and database persistence for reliable processing and tracking.</li>
+        </ul>
+
+        <div class="sub">WPS — Wage Protection System (UAB Bank)</div>
+        <ul class="points">
+          <li>Integrated with external MOHRE services to fetch employer information and synchronize registration statuses for employer onboarding.</li>
+          <li>Designed maker-checker approval workflows with role-based authorization, audit logging, status tracking and exception handling.</li>
+          <li>Built RESTful APIs, optimized database interactions and provided production support for dashboards, reporting and salary payment services.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Java Spring Boot Backend Developer</h3>
+          <span class="date">Sep 2024 – Jan 2026</span>
+        </div>
+        <div class="company">NumeroAlpha LLP (Startup) · Bangalore, India</div>
+        <ul class="points">
+          <li>Owned end-to-end backend development of a production Payroll Management System — from requirements to development, testing and production support.</li>
+          <li>Built REST APIs with Java and Spring Boot for employee management, payroll calculation, tax processing, payslip generation and reports.</li>
+          <li>Implemented asynchronous communication between services using RabbitMQ.</li>
+          <li>Built and maintained Jasper Reports-based PDF reports using JRXML.</li>
+          <li>Wrote unit and integration tests using JUnit.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <h2 class="sec-title">Featured <span>projects</span></h2>
+    <p class="sec-sub">Production systems I've contributed to</p>
+    <div class="projects">
+
+      <div class="project">
+        <div class="icon">💸</div>
+        <h3>Fund Transfer System (FTS)</h3>
+        <p>Banking payment platform for UAE transfers. Built VAM validation for inward UAEFTS payments, asynchronous DIGI-TB payment posting with retries and status tracking, and bulk NPSS payment initiation with unique transaction references.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span></div>
+      </div>
+
+      <div class="project">
+        <div class="icon">🏦</div>
+        <h3>WPS — Wage Protection System</h3>
+        <p>Employer onboarding and salary payment platform. Delivered MOHRE integration, maker-checker approvals with audit trails, SIF file validation and import, refund processing, and dashboards with PDF/Excel exports.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">MS SQL</span></div>
+      </div>
+
+      <div class="project">
+        <div class="icon">🧾</div>
+        <h3>Payroll Management System</h3>
+        <p>Production payroll platform covering employee data, payroll and tax calculation, payslip generation and reporting. Used RabbitMQ for async processing between services and batch jobs for monthly payroll runs.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">RabbitMQ</span><span class="chip">MySQL</span><span class="chip">Docker</span><span class="chip">JUnit</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="education">
+  <div class="wrap reveal">
+    <h2 class="sec-title">Education &amp; <span>certifications</span></h2>
+    <p class="sec-sub">&nbsp;</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>Education</h3>
+        <div class="item">
+          <b>B.Tech in Mechanical Engineering</b>
+          <span>G. Pulla Reddy Engineering College, Kurnool · 2019 – 2023</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Certifications</h3>
+        <div class="item"><b>Java Full Stack Developer</b><span>JSpiders</span></div>
+        <div class="item"><b>MERN Stack</b><span>Udemy</span></div>
+      </div>
+      <div class="info-card">
+        <h3>Strengths &amp; Languages</h3>
+        <div class="chips" style="margin-bottom:14px">
+          <span class="chip">Problem Solving</span><span class="chip">Attention to Detail</span>
+          <span class="chip">Adaptability</span><span class="chip">Team Collaboration</span><span class="chip">Time Management</span>
+        </div>
+        <span style="color:var(--muted);font-size:.9rem">English (Professional) · Telugu (Native)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2 class="sec-title">Let's <span>connect</span></h2>
+    <p>I'm open to backend engineering roles and interesting projects. The best way to reach me is by email.</p>
+    <div class="btns">
+      <a href="mailto:uday61543@gmail.com" class="btn primary">✉ uday61543@gmail.com</a>
+      <a href="https://github.com/uday7722" class="btn" target="_blank" rel="noopener">GitHub</a>
+      <a href="Uday_Annapureddy_Resume.pdf" class="btn" download>Résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Uday Annapureddy · Built with HTML &amp; CSS</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
